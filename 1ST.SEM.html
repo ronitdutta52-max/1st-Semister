@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Simulator</title>
+<style>
+body {
+  background:#000;
+  color:#00ff41;
+  font-family:monospace;
+  padding:20px;
+  overflow:hidden;
+}
+h2 {
+  text-align:center;
+  text-shadow:0 0 15px lime;
+}
+#terminal {
+  font-size:15px;
+  line-height:2;
+}
+.bar {
+  border:1px solid lime;
+  height:17px;
+  margin-top:20px;
+}
+#progress {
+  height:100%;
+  width:0%;
+  background:#00ff41;
+}
+#finish {
+  display:none;
+  color:white;
+  text-align:center;
+  margin-top:35px;
+  font-size:25px;
+}
+</style>
+</head>
+<body>
+
+<h2>CYBER SYSTEM SIMULATOR</h2>
+<div id="terminal"></div>
+
+<div class="bar">
+<div id="progress"></div>
+</div>
+
+<h2 id="finish">YOUR DEVICE HAS BEEN HACKED </h2>
+
+<script>
+let messages = [
+"Starting simulation...",
+"Checking demo network...",
+"Analyzing security status...",
+"Running visual effects...",
+"Simulation in progress...",
+"Almost complete..."
+];
+
+let i=0;
+let p=0;
+
+function run() {
+ if(i<messages.length) {
+  let line=document.createElement("div");
+  line.textContent="> "+messages[i];
+  document.getElementById("terminal").appendChild(line);
+  i++;
+  setTimeout(run,1200);
+ } else {
+  document.getElementById("finish").style.display="block";
+ }
+}
+
+function loading() {
+ if(p<=100) {
+  document.getElementById("progress").style.width=p+"%";
+  p++;
+  setTimeout(loading,70);
+ }
+}
+
+run();
+loading();
+</script>
+
+</body>
+</html>
